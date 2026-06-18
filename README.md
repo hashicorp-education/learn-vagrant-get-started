@@ -4,4 +4,4 @@ Get up and running with Vagrant by learning about spinning up your own developer
 
 This repo is a companion to the [Vagrant Get Started](https://developer.hashicorp.com/vagrant) collection of tutorials.
 
-The `*.Vagrantfile` correspond with each tutorial in the collection.
+The `*.Vagrantfile` files correspond to each tutorial in the collection.
