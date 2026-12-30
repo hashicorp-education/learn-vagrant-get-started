@@ -26,7 +26,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "redis" do |redis|
     redis.vm.hostname = "redis"
     redis.vm.network "private_network", ip: SERVICES['redis'][:ip]
-    redis.vm.network "forwarded_port", guest: 6379, host: 6379
+    redis.vm.network "forwarded_port", guest: SERVICES['redis'][:ports].values[0], host: SERVICES['redis'][:ports].keys[0]
     redis.vm.synced_folder "./redis/terramino-go", "/home/vagrant/terramino-go", create: true
 
     redis.vm.provision "shell", name: "start-redis", inline: <<-SHELL
@@ -46,7 +46,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "backend" do |backend|
     backend.vm.hostname = "backend"
     backend.vm.network "private_network", ip: SERVICES['backend'][:ip]
-    backend.vm.network "forwarded_port", guest: 8080, host: 8080
+    backend.vm.network "forwarded_port", guest: SERVICES['backend'][:ports].values[0], host: SERVICES['backend'][:ports].keys[0]
     backend.vm.synced_folder "./backend/terramino-go", "/home/vagrant/terramino-go", create: true
 
     backend.vm.provision "shell", name: "start-backend", inline: <<-SHELL
@@ -98,7 +98,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "frontend" do |frontend|
     frontend.vm.hostname = "frontend"
     frontend.vm.network "private_network", ip: SERVICES['frontend'][:ip]
-    frontend.vm.network "forwarded_port", guest: 8081, host: 8081
+    frontend.vm.network "forwarded_port", guest: SERVICES['frontend'][:ports].values[0], host: SERVICES['frontend'][:ports].keys[0]
     frontend.vm.synced_folder "./frontend/terramino-go", "/home/vagrant/terramino-go", create: true
 
     frontend.vm.provision "shell", name: "start-frontend", inline: <<-SHELL
